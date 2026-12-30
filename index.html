@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SPIN GAMES Tanzania - Shinda Zawadi Kubwa za TSh!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0721;
+      --bg-purple: #250b4d;
+      --gold: #ffd700;
+      --gold-dark: #e6a800;
+      --green-win: #00e676;
+      --green-dark: #00a854;
+      --pink: #ff2e93;
+      --cyan: #00e5ff;
+      --text-light: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #3b1275 0%, var(--bg-dark) 70%);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      padding-bottom: 40px;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Live Winners Ticker */
+    .ticker-wrap {
+      width: 100%;
+      background: linear-gradient(90deg, #1b0738, #2d0d5c, #1b0738);
+      border-bottom: 2px solid var(--gold);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff3b0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .ticker {
+      display: inline-block;
+      animation: ticker-scroll 22s linear infinite;
+    }
+
+    .ticker span {
+      margin-right: 36px;
+    }
+
+    .ticker strong {
+      color: var(--green-win);
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 440px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header */
+    .badge-tz {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1.logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      background: linear-gradient(180deg, #fff5a8 0%, #ffd700 45%, #ff9900 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.45));
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: #d6c8f5;
+      margin-bottom: 14px;
+    }
+
+    /* Spins Remaining Pill */
+    .spins-bar {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border-radius: 50px;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .spins-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green-win);
+      box-shadow: 0 0 8px var(--green-win);
+      animation: pulse-dot 1.2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    .spins-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .spins-text span {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* Wheel Stage */
+    .wheel-stage {
+      position: relative;
+      width: 318px;
+      height: 318px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    /* Outer Glowing Rim */
+    .wheel-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #ffd700, #ff2e93, #00e5ff, #00e676, #ffd700
+      );
+      padding: 9px;
+      box-shadow: 0 0 30px rgba(255, 46, 147, 0.55), 0 0 50px rgba(255, 215, 0, 0.25);
+    }
+
+    .wheel-rim-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #14082b;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Light Bulbs around the Rim */
+    .bulb {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff9c4;
+      box-shadow: 0 0 8px #ffd700;
+      animation: blink-bulb 0.9s infinite alternate;
+    }
+
+    .bulb:nth-child(even) {
+      animation-delay: 0.45s;
+      background: #ff80ab;
+      box-shadow: 0 0 8px #ff2e93;
+    }
+
+    @keyframes blink-bulb {
+      from { opacity: 0.35; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Canvas Wheel */
+    #wheel-canvas {
+      width: 286px;
+      height: 286px;
+      border-radius: 50%;
+      display: block;
+      transition: transform 8s cubic-bezier(0.15, 0.85, 0.12, 1);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Top Pointer */
+    .pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      width: 0;
+      height: 0;
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-top: 34px solid #ff2e93;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
+      transform-origin: 50% 8px;
+    }
+
+    .pointer::after {
+      content: '';
+      position: absolute;
+      top: -31px;
+      left: -10px;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 20px solid #ffd700;
+    }
+
+    /* Center Hub Button */
+    .hub-btn {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff5a8, #ffd700 50%, #cc7a00);
+      border: 4px solid #ffffff;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.65), 0 0 15px rgba(255, 215, 0, 0.6);
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 0.72rem;
+      color: #2b0f54;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .hub-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Status & Result Box */
+    .status-box {
+      width: 100%;
+      min-height: 76px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .status-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .status-sub {
+      font-size: 0.85rem;
+      color: #d6c8f5;
+      margin-top: 2px;
+    }
+
+    .countdown-num {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--cyan);
+      margin: 0 4px;
+    }
+
+    .win-highlight {
+      color: var(--green-win);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      text-shadow: 0 0 12px rgba(0, 230, 118, 0.6);
+    }
+
+    /* Action Buttons */
+    .btn-spin {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #1f083d;
+      background: linear-gradient(180deg, #fff176 0%, #ffd700 50%, #ff9800 100%);
+      box-shadow: 0 6px 0 #b36b00, 0 10px 25px rgba(255, 215, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s;
+    }
+
+    .btn-spin:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b36b00, 0 4px 12px rgba(255, 215, 0, 0.4);
+    }
+
+    .btn-spin:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    /* Glowing CLAIM NOW Button */
+    .btn-claim {
+      display: none;
+      width: 100%;
+      text-decoration: none;
+      text-align: center;
+      padding: 18px;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #062814;
+      background: linear-gradient(180deg, #69f0ae 0%, #00e676 55%, #00b248 100%);
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.85), 0 0 45px rgba(0, 230, 118, 0.55), 0 6px 0 #007a32;
+      animation: glow-pulse 1.1s infinite alternate;
+      margin-top: 6px;
+    }
+
+    .btn-claim.show {
+      display: block;
+    }
+
+    @keyframes glow-pulse {
+      from {
+        transform: scale(1);
+        box-shadow: 0 0 16px rgba(0, 230, 118, 0.75), 0 0 32px rgba(0, 230, 118, 0.45), 0 6px 0 #007a32;
+      }
+      to {
+        transform: scale(1.04);
+        box-shadow: 0 0 28px rgba(0, 230, 118, 1), 0 0 58px rgba(0, 230, 118, 0.8), 0 6px 0 #007a32;
+      }
+    }
+
+    /* Trust Footer */
+    .footer-note {
+      margin-top: 22px;
+      font-size: 0.75rem;
+      color: #a999cc;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sound-toggle {
+      margin-top: 12px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0d4ff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Live Winners Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker">
+      <span>🎉 Juma M. (Dar es Salaam) ameshinda <strong>TSh 200,000</strong></span>
+      <span>🔥 Neema K. (Arusha) ameshinda <strong>TSh 100,000</strong></span>
+      <span>💰 Baraka S. (Mwanza) ameshinda <strong>TSh 1,000,000</strong></span>
+      <span>✨ Amina R. (Dodoma) ameshinda <strong>TSh 25,000</strong></span>
+      <span>🎉 Kelvin T. (Mbeya) ameshinda <strong>TSh 200,000</strong></span>
+      <!-- Duplicate for seamless loop -->
+      <span>🎉 Juma M. (Dar es Salaam) ameshinda <strong>TSh 200,000</strong></span>
+      <span>🔥 Neema K. (Arusha) ameshinda <strong>TSh 100,000</strong></span>
+      <span>💰 Baraka S. (Mwanza) ameshinda <strong>TSh 1,000,000</strong></span>
+      <span>✨ Amina R. (Dodoma) ameshinda <strong>TSh 25,000</strong></span>
+      <span>🎉 Kelvin T. (Mbeya) ameshinda <strong>TSh 200,000</strong></span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="badge-tz">🇹🇿 Promosheni ya Bahati Tanzania</div>
+    <h1 class="logo">SPIN GAMES</h1>
+    <p class="subtitle">Zungusha gurudumu & ushinde pesa taslimu kupitia M-Pesa, Tigo Pesa & Airtel Money!</p>
+
+    <div class="spins-bar">
+      <div class="spins-dot"></div>
+      <div class="spins-text">Mizunguko ya Bure Iliyobaki: <span id="spins-left">2</span></div>
+    </div>
+
+    <!-- Spinning Wheel -->
+    <div class="wheel-stage">
+      <div class="pointer" id="pointer"></div>
+      <div class="wheel-rim">
+        <div class="wheel-rim-inner" id="rim-inner">
+          <canvas id="wheel-canvas" width="600" height="600"></canvas>
+          <div class="hub-btn" id="hub-btn">ZUNGUSHA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status / Result Display -->
+    <div class="status-box" id="status-box">
+      <div class="status-title" id="status-title">Una MIZUNGUKO 2 YA BURE!</div>
+      <div class="status-sub" id="status-sub">Bonyeza kitufe hapa chini kujaribu bahati yako.</div>
+    </div>
+
+    <!-- Buttons -->
+    <button class="btn-spin" id="spin-btn">ZUNGUSHA SASA</button>
+    <a href="index2.html" class="btn-claim" id="claim-btn">CHUKUA ZAWADI SASA 🎉</a>
+
+    <button class="sound-toggle" id="sound-btn">🔊 Sauti: IMEWASHWA</button>
+
+    <div class="footer-note">
+      <span>⚡ Malipo ya Haraka</span> • <span>🔒 Salama</span> • <span>🇹🇿 Miaka 18+ Tu</span>
+    </div>
+  </div>
+
+  <script>
+    // Wheel Segments (8 slices, 45deg each)
+    // Index 0 = TSh 0 | Index 3 = TSh 200,000
+    const segments = [
+      { label: "TSh 0",    color: "#3d2c5e", text: "#ffffff" },
+      { label: "TSh 25K",  color: "#ff2e93", text: "#ffffff" },
+      { label: "TSh 15K",  color: "#00b8d4", text: "#0c1e24" },
+      { label: "TSh 200K", color: "#00e676", text: "#062b16" },
+      { label: "TSh 100K", color: "#ff9100", text: "#261200" },
+      { label: "TSh 1M",   color: "#ffd700", text: "#2b1e00" },
+      { label: "TSh 30K",  color: "#7c4dff", text: "#ffffff" },
+      { label: "TSh 60K",  color: "#ff5252", text: "#ffffff" }
+    ];
+
+    const canvas = document.getElementById("wheel-canvas");
+    const ctx = canvas.getContext("2d");
+    const rimInner = document.getElementById("rim-inner");
+    const spinBtn = document.getElementById("spin-btn");
+    const hubBtn = document.getElementById("hub-btn");
+    const claimBtn = document.getElementById("claim-btn");
+    const spinsLeftEl = document.getElementById("spins-left");
+    const statusTitle = document.getElementById("status-title");
+    const statusSub = document.getElementById("status-sub");
+    const soundBtn = document.getElementById("sound-btn");
+
+    const numSlices = segments.length;
+    const sliceDeg = 360 / numSlices;
+    const sliceRad = (2 * Math.PI) / numSlices;
+
+    let currentRotation = 0;
+    let spinStep = 0; // 0 = before 1st spin, 1 = after 1st spin, 2 = finished
+    let isSpinning = false;
+    let isCountingDown = false;
+    let soundOn = true;
+
+    // Web Audio API simple sound effects (no external files needed)
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', volume = 0.08) {
+      if (!soundOn) return;
+      try {
+        const ac = getAudioCtx();
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ac.currentTime);
+        gain.gain.setValueAtTime(volume, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playWinFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => {
+        setTimeout(() => playTone(n, 0.25, 'triangle', 0.12), i * 110);
+      });
+    }
+
+    function playTryAgain() {
+      playTone(260, 0.2, 'sawtooth', 0.05);
+      setTimeout(() => playTone(200, 0.35, 'sawtooth', 0.05), 160);
+    }
+
+    soundBtn.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "🔊 Sauti: IMEWASHWA" : "🔇 Sauti: IMEZIMWA";
+    });
+
+    // Draw Light Bulbs on the Rim
+    function createBulbs() {
+      const count = 16;
+      const radius = 152;
+      for (let i = 0; i < count; i++) {
+        const angle = (i * 360 / count) * (Math.PI / 180);
+        const bulb = document.createElement("div");
+        bulb.className = "bulb";
+        const x = 150 + Math.cos(angle) * radius - 4;
+        const y = 150 + Math.sin(angle) * radius - 4;
+        bulb.style.left = x + "px";
+        bulb.style.top = y + "px";
+        rimInner.appendChild(bulb);
+      }
+    }
+
+    // Draw the Wheel on Canvas
+    function drawWheel() {
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const radius = cx - 4;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      segments.forEach((seg, i) => {
+        // Start at -90deg (top pointer) so index 0 is centered nicely when rotated
+        const startAngle = i * sliceRad - Math.PI / 2;
+        const endAngle = startAngle + sliceRad;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = seg.color;
+        ctx.fill();
+
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
+        ctx.stroke();
+
+        // Draw Label
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + sliceRad / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = seg.text;
+        ctx.font = "900 32px Montserrat, sans-serif";
+        ctx.shadowColor = "rgba(0,0,0,0.35)";
+        ctx.shadowBlur = 4;
+        ctx.fillText(seg.label, radius - 34, 10);
+        ctx.restore();
+      });
+    }
+
+    // Calculate rotation so targetIndex lands directly under the top pointer
+    function getTargetRotation(targetIndex, extraTurns = 10) {
+      // Center of slice i is at (i * sliceDeg + sliceDeg / 2) clockwise from top (0deg)
+      const sliceCenterAngle = targetIndex * sliceDeg + sliceDeg / 2;
+      const targetMod = (360 - sliceCenterAngle) % 360;
+      const currentMod = currentRotation % 360;
+      let delta = targetMod - currentMod;
+      if (delta <= 0) delta += 360;
+      return currentRotation + extraTurns * 360 + delta;
+    }
+
+    function startSpin() {
+      if (isSpinning || isCountingDown || spinStep >= 2) return;
+      isSpinning = true;
+      spinBtn.disabled = true;
+      getAudioCtx();
+
+      // Determine predetermined outcome
+      const targetIndex = (spinStep === 0) ? 0 : 3; // 1st spin: TSh 0, 2nd spin: TSh 200,000
+      const newRotation = getTargetRotation(targetIndex, 10);
+
+      // Simulate clicking ticks while spinning
+      let tickCount = 0;
+      const tickInterval = setInterval(() => {
+        tickCount++;
+        playTone(600 + (tickCount % 3) * 80, 0.03, 'square', 0.025);
+        if (tickCount > 45) clearInterval(tickInterval);
+      }, 150);
+
+      currentRotation = newRotation;
+      canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      statusTitle.textContent = "Inazunguka...";
+      statusSub.textContent = "Kila la heri! Tazama inapotua...";
+
+      setTimeout(() => {
+        clearInterval(tickInterval);
+        isSpinning = false;
+        spinStep++;
+
+        if (spinStep === 1) {
+          // Landed on TSh 0
+          spinsLeftEl.textContent = "1";
+          playTryAgain();
+          statusTitle.innerHTML = "Lo! Umetua kwenye <span style='color:#ff5252;'>TSh 0</span>";
+          startCountdown(5);
+        } else if (spinStep === 2) {
+          // Landed on TSh 200,000
+          spinsLeftEl.textContent = "0";
+          playWinFanfare();
+          launchConfetti();
+          statusTitle.innerHTML = "HONGERA SANA! 🎉";
+          statusSub.innerHTML = "UMESHINDA <span class='win-highlight'>TSh 200,000</span>!";
+          spinBtn.style.display = "none";
+          claimBtn.classList.add("show");
+        }
+      }, 8100);
+    }
+
+    function startCountdown(seconds) {
+      isCountingDown = true;
+      spinBtn.disabled = true;
+      let timeLeft = seconds;
+      statusSub.innerHTML = `Mzunguko unaofuata utafunguka baada ya sekunde <span class="countdown-num">${timeLeft}</span>...`;
+
+      const timer = setInterval(() => {
+        timeLeft--;
+        if (timeLeft > 0) {
+          playTone(440, 0.06, 'sine', 0.04);
+          statusSub.innerHTML = `Mzunguko unaofuata utafunguka baada ya sekunde <span class="countdown-num">${timeLeft}</span>...`;
+        } else {
+          clearInterval(timer);
+          isCountingDown = false;
+          playTone(880, 0.15, 'triangle', 0.07);
+          statusTitle.textContent = "Mzunguko wako wa 2 wa BURE uko Tayari! 🔥";
+          statusSub.textContent = "Bonyeza ZUNGUSHA SASA ushinde KUBWA!";
+          spinBtn.disabled = false;
+        }
+      }, 1000);
+    }
+
+    // Simple Confetti Celebration
+    function launchConfetti() {
+      const c = document.getElementById("confetti-canvas");
+      const cctx = c.getContext("2d");
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+
+      const colors = ["#ffd700", "#00e676", "#ff2e93", "#00e5ff", "#ffffff", "#ff9100"];
+      const particles = Array.from({ length: 120 }, () => ({
+        x: Math.random() * c.width,
+        y: -20 - Math.random() * c.height * 0.5,
+        w: 6 + Math.random() * 8,
+        h: 6 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 5,
+        rot: Math.random() * Math.PI
+      }));
+
+      let frames = 0;
+      function animate() {
+        cctx.clearRect(0, 0, c.width, c.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 0.08;
+          cctx.save();
+          cctx.translate(p.x, p.y);
+          cctx.rotate(p.rot);
+          cctx.fillStyle = p.color;
+          cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cctx.restore();
+        });
+        frames++;
+        if (frames < 220) {
+          requestAnimationFrame(animate);
+        } else {
+          cctx.clearRect(0, 0, c.width, c.height);
+        }
+      }
+      animate();
+    }
+
+    spinBtn.addEventListener("click", startSpin);
+    hubBtn.addEventListener("click", startSpin);
+
+    // Initialize
+    createBulbs();
+    drawWheel();
+  </script>
+</body>
+</html>
