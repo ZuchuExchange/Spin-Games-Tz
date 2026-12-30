@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hongera! Umeshinda TSh 200,000 - SPIN GAMES Tanzania</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0721;
+      --bg-purple: #250b4d;
+      --gold: #ffd700;
+      --gold-dark: #e6a800;
+      --green-win: #00e676;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #128C7E;
+      --pink: #ff2e93;
+      --cyan: #00e5ff;
+      --text-light: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #3b1275 0%, var(--bg-dark) 75%);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px 16px 40px;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge-tz {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 215, 0, 0.35);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 28px 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.15);
+    }
+
+    .trophy {
+      font-size: 3.8rem;
+      line-height: 1;
+      margin-bottom: 10px;
+      animation: bounce 1.6s infinite ease-in-out;
+      display: inline-block;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1.congrats-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(180deg, #fff5a8 0%, #ffd700 50%, #ff9900 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: #d6c8f5;
+      margin-bottom: 16px;
+    }
+
+    .prize-box {
+      background: linear-gradient(135deg, rgba(0, 230, 118, 0.18), rgba(0, 229, 255, 0.12));
+      border: 2px solid var(--green-win);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.25);
+    }
+
+    .prize-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #b9f6ca;
+      font-weight: 600;
+    }
+
+    .prize-amount {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--green-win);
+      text-shadow: 0 0 15px rgba(0, 230, 118, 0.6);
+      margin-top: 2px;
+    }
+
+    .unlock-box {
+      background: rgba(255, 46, 147, 0.12);
+      border: 1px solid rgba(255, 46, 147, 0.45);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #ffe6f2;
+    }
+
+    .unlock-box strong {
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      text-decoration: none;
+      padding: 18px 16px;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(180deg, #2ee672 0%, #25D366 55%, #128C7E 100%);
+      box-shadow: 0 0 20px rgba(37, 211, 102, 0.7), 0 6px 0 #0b5e54;
+      animation: glow-wa 1.2s infinite alternate;
+      transition: transform 0.12s;
+    }
+
+    .btn-whatsapp:active {
+      transform: translateY(4px);
+    }
+
+    @keyframes glow-wa {
+      from {
+        transform: scale(1);
+        box-shadow: 0 0 16px rgba(37, 211, 102, 0.65), 0 6px 0 #0b5e54;
+      }
+      to {
+        transform: scale(1.03);
+        box-shadow: 0 0 30px rgba(37, 211, 102, 0.95), 0 6px 0 #0b5e54;
+      }
+    }
+
+    .wa-icon {
+      width: 24px;
+      height: 24px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .hint-text {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #c5b4e8;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: #a999cc;
+      text-decoration: none;
+      border-bottom: 1px dashed #a999cc;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.75rem;
+      color: #a999cc;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+    <div class="badge-tz">🇹🇿 SPIN GAMES Tanzania</div>
+
+    <div class="card">
+      <div class="trophy">🏆</div>
+      <h1 class="congrats-title">HONGERA SANA!</h1>
+      <p class="subtitle">Umeshinda zawadi kubwa kwenye mchezo wa <strong>SPIN GAMES</strong>!</p>
+
+      <div class="prize-box">
+        <div class="prize-label">Zawadi Yako</div>
+        <div class="prize-amount">TSh 200,000</div>
+      </div>
+
+      <div class="unlock-box">
+        Ili kufungua na kupokea zawadi yako ya <strong>TSh 200,000</strong>, unatakiwa kulipia ada ya kufungua ya <strong>TSh 4,000</strong> tu.
+      </div>
+
+      <a
+        href="https://wa.me/255677888999?text=NIMEJISHINDIA%20LAKI%20MBILI"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-whatsapp"
+      >
+        <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.82.74 5.56 2.15 7.98L.5 31.5l7.72-2.02A15.44 15.44 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.25c-2.42 0-4.79-.65-6.86-1.88l-.49-.29-4.58 1.2 1.22-4.46-.32-.51A12.7 12.7 0 0 1 3.25 16C3.25 8.97 8.97 3.25 16 3.25S28.75 8.97 28.75 16 23.03 28.75 16 28.75zm7.02-9.55c-.38-.19-2.27-1.12-2.62-1.25-.35-.13-.61-.19-.87.19-.26.38-.99 1.25-1.22 1.5-.22.26-.45.29-.83.1-.38-.19-1.62-.6-3.09-1.91-1.14-1.02-1.91-2.28-2.14-2.66-.22-.38-.02-.59.17-.78.17-.17.38-.45.58-.67.19-.22.26-.38.38-.64.13-.26.06-.48-.03-.67-.1-.19-.87-2.09-1.19-2.86-.31-.75-.63-.65-.87-.66h-.74c-.26 0-.67.1-1.02.48-.35.38-1.35 1.32-1.35 3.22s1.38 3.74 1.57 4c.19.26 2.71 4.14 6.57 5.81.92.4 1.63.63 2.19.81.92.29 1.76.25 2.42.15.74-.11 2.27-.93 2.59-1.83.32-.9.32-1.67.22-1.83-.09-.16-.35-.26-.73-.45z"/>
+        </svg>
+        NIPO TAYARI KULIPA (WHATSAPP)
+      </a>
+
+      <p class="hint-text">Bonyeza kitufe hapo juu kuwasiliana nasi WhatsApp: <strong> </strong></p>
+    </div>
+
+    <a href="index.html" class="back-link">← Rudi kwenye Gurudumu</a>
+
+    <div class="footer-note">
+      <span>⚡ M-Pesa • Tigo Pesa • Airtel Money</span> • <span>🔒 Salama</span>
+    </div>
+  </div>
+
+  <script>
+    // Launch confetti automatically on page load
+    function launchConfetti() {
+      const c = document.getElementById("confetti-canvas");
+      const cctx = c.getContext("2d");
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+
+      const colors = ["#ffd700", "#00e676", "#ff2e93", "#00e5ff", "#ffffff", "#ff9100"];
+      const particles = Array.from({ length: 130 }, () => ({
+        x: Math.random() * c.width,
+        y: -20 - Math.random() * c.height * 0.6,
+        w: 6 + Math.random() * 8,
+        h: 6 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 5,
+        rot: Math.random() * Math.PI
+      }));
+
+      let frames = 0;
+      function animate() {
+        cctx.clearRect(0, 0, c.width, c.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 0.08;
+          cctx.save();
+          cctx.translate(p.x, p.y);
+          cctx.rotate(p.rot);
+          cctx.fillStyle = p.color;
+          cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cctx.restore();
+        });
+        frames++;
+        if (frames < 260) {
+          requestAnimationFrame(animate);
+        } else {
+          cctx.clearRect(0, 0, c.width, c.height);
+        }
+      }
+      animate();
+    }
+
+    window.addEventListener("load", launchConfetti);
+  </script>
+</body>
+</html>
